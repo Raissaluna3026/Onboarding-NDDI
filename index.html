@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onboarding - Equipe de Dados e Indicadores</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'coelba-azul': '#00338D',
+                        'coelba-verde': '#2EA241',
+                        'coelba-amarelo': '#FFD500',
+                        'coelba-laranja': '#FF8200',
+                        'coelba-cinza': '#53565A'
+                    },
+                    animation: {
+                        'entrada': 'entradaGradual 0.6s ease-in-out',
+                        'deslizapcima': 'deslizaCima 0.5s ease-out',
+                        'balancinho': 'balanco 2s infinite'
+                    },
+                    keyframes: {
+                        entradaGradual: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        deslizaCima: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        balanco: {
+                            '0%, 20%, 50%, 80%, 100%': { transform: 'translateY(0)' },
+                            '40%': { transform: 'translateY(-10px)' },
+                            '60%': { transform: 'translateY(-5px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-green-50 to-yellow-50 min-h-screen">
+    <!-- aguardando Screen -->
+    <div id="aguardando" class="fixed inset-0 bg-gradient-to-r from-coelba-azul to-coelba-verde flex items-center justify-center z-50">
+        <div class="text-center">
+            <div class="animate-spin rounded-full h-16 w-16 border-4 border-white border-t-transparent mx-auto mb-4"></div>
+            <p class="text-white text-xl font-semibold">Carregando...</p>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav id="barra-navegacao" class="bg-white/90 backdrop-blur-md shadow-lg fixed top-0 w-full z-40 hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-gradient-to-r from-coelba-azul to-coelba-verde rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">DI</span>
+                    </div>
+                    <span class="font-bold text-coelba-cinza">Dados & Indicadores</span>
+                </div>
+                <button onclick="showPage('inicial')" class="text-coelba-azul hover:text-coelba-verde font-medium transition-colors">
+                    ← Voltar ao Início
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="pt-16">
+    <!-- Página Inicial -->
+    <div id="inicial-page" class="pagina min-h-screen flex items-center justify-center p-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="animate-balancinho mb-8">
+                    <div class="w-24 h-24 bg-gradient-to-r from-coelba-azul to-coelba-verde rounded-full mx-auto flex items-center justify-center mb-6">
+                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+                
+                <h1 class="text-5xl md:text-6xl font-bold bg-gradient-to-r from-coelba-azul to-coelba-verde bg-clip-text text-transparent mb-6 animate-entrada">
+                    Bem-vindo ao Time de<br>Dados & Indicadores
+                </h1>
+                
+                <p class="text-xl text-coelba-cinza mb-12 max-w-2xl mx-auto animate-deslizapcima">
+                    Explore nossos processos, aprenda sobre nossas metodologias e descubra como contribuir para decisões estratégicas baseadas em dados.
+                </p>
+
+                <div class="grid md:grid-cols-3 gap-6 max-w-3xl mx-auto">
+                    <!-- Dados Button -->
+                    <button onclick="showPage('dados')" class="group bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 border border-gray-100 hover:border-coelba-azul">
+                        <div class="w-16 h-16 bg-gradient-to-r from-coelba-azul to-blue-600 rounded-xl mx-auto mb-4 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-coelba-cinza mb-2">DADOS</h3>
+                        <p class="text-coelba-cinza text-sm">Processos de coleta, tratamento e análise de dados</p>
+                    </button>
+
+                    <!-- Indicadores Button -->
+                    <button onclick="showPage('indicadores')" class="group bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 border border-gray-100 hover:border-coelba-verde">
+                        <div class="w-16 h-16 bg-gradient-to-r from-coelba-verde to-green-600 rounded-xl mx-auto mb-4 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-coelba-cinza mb-2">INDICADORES</h3>
+                        <p class="text-coelba-cinza text-sm">Processos regulatórios e de continuidade sob responsabilidade do time de Indicadores</p>
+                    </button>
+
+                    <!-- Glossário Button -->
+                    <button onclick="showPage('glossario')" class="group bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 border border-gray-100 hover:border-coelba-laranja">
+                        <div class="w-16 h-16 bg-gradient-to-r from-coelba-laranja to-orange-600 rounded-xl mx-auto mb-4 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-coelba-cinza mb-2">GLOSSÁRIO</h3>
+                        <p class="text-coelba-cinza text-sm">Siglas e termos técnicos essenciais</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    <!-- Seção de Dados -->
+    <div id="dados-page" class="pagina hidden min-h-screen p-4 pt-20">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl font-bold text-coelba-cinza mb-4">Área de Dados</h1>
+                    <p class="text-xl text-coelba-cinza">Conheça nossos principais processos de dados</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div onclick="detalharProcessos('transgressao-comercial')" class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl cursor-pointer transform hover:-translate-y-1 transition-all duration-300 border-l-4 border-coelba-azul">
+                        <h3 class="text-xl font-bold text-coelba-cinza mb-3">Processo 4</h3>
+                        <p class="text-coelba-cinza mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <span class="text-coelba-azul font-medium">Saiba mais →</span>
+                    </div>
+
+                    <div onclick="detalharProcessos('qualidade-dados')" class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl cursor-pointer transform hover:-translate-y-1 transition-all duration-300 border-l-4 border-coelba-azul">
+                        <h3 class="text-xl font-bold text-coelba-cinza mb-3">Processo 2</h3>
+                        <p class="text-coelba-cinza mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <span class="text-coelba-azul font-medium">Saiba mais →</span>
+                    </div>
+
+                    <div onclick="detalharProcessos('integracao-dados')" class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl cursor-pointer transform hover:-translate-y-1 transition-all duration-300 border-l-4 border-coelba-azul">
+                        <h3 class="text-xl font-bold text-coelba-cinza mb-3">IProcesso 3</h3>
+                        <p class="text-coelba-cinza mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <span class="text-coelba-azul font-medium">Saiba mais →</span>
+                    </div>
+
+                    <div onclick="detalharProcessos('analytics')" class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl cursor-pointer transform hover:-translate-y-1 transition-all duration-300 border-l-4 border-coelba-azul">
+                        <h3 class="text-xl font-bold text-coelba-cinza mb-3">Processo 4</h3>
+                        <p class="text-coelba-cinza mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <span class="text-coelba-azul font-medium">Saiba mais →</span>
+                    </div>
+
+                    <div onclick="detalharProcessos('data-lake')" class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl cursor-pointer transform hover:-translate-y-1 transition-all duration-300 border-l-4 border-coelba-azul">
+                        <h3 class="text-xl font-bold text-coelba-cinza mb-3">PROCESSO 5</h3>
+                        <p class="text-coelba-cinza mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <span class="text-coelba-azul font-medium">Saiba mais →</span>
+                    </div>
+
+                    <div onclick="detalharProcessos('etl')" class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl cursor-pointer transform hover:-translate-y-1 transition-all duration-300 border-l-4 border-coelba-azul">
+                        <h3 class="text-xl font-bold text-coelba-cinza mb-3">Processos ETL</h3>
+                        <p class="text-coelba-cinza mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <span class="text-coelba-azul font-medium">Saiba mais →</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <!-- Seção de Indicadores -->
+    <div id="indicadores-page" class="pagina hidden min-h-screen p-4 pt-20">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl font-bold text-coelba-cinza mb-4">Área de Indicadores</h1>
+                    <p class="text-xl text-coelba-cinza">Métricas estratégicas que orientam nossas decisões</p>
+                </div>
+
+                
+        
+            <!-- Botões de seleção -->
+                    <div id="selecao-processos" class="flex justify-center gap-6 mb-10">
+                        <button onclick="esconderGridMostrarSelecao('continuidade')" class="bg-coelba-verde text-white px-6 py-3 rounded-lg shadow hover:bg-green-700 transition">
+                            Processos de Continuidade
+                        </button>
+                        <button onclick="esconderGridMostrarSelecao('conformidade')" class="bg-coelba-verde text-white px-6 py-3 rounded-lg shadow hover:bg-green-700 transition">
+                            Processos de Conformidade
+                        </button>
+                    </div>
+
+
+                    <!-- Processos de Indicadores -->
+                <div  id="processos-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
+                    <button onclick="resetParaSelecao()"
+                            class="col-span-full bg-gray-200 text-gray-800 px-4 py-2 rounded mb-4 hover:bg-gray-300 transition">
+                        ← Voltar
+                    </button>
+
+                    <div data-tipo="conformidade" onclick="detalharProcessos('ise')" class="card-processo bg-white rounded-xl p-6 shadow-lg hover:shadow-xl cursor-pointer transform hover:-translate-y-1 transition-all duration-300 border-l-4 border-coelba-verde">
+                        <h3 class="text-xl font-bold text-coelba-cinza mb-3">EGE</h3>
+                        <p class="text-coelba-cinza mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <span class="text-coelba-verde font-medium">Saiba mais →</span>
+                        
+                    </div>
+
+                    <div data-tipo="continuidade" onclick="detalharProcessos('kpis-financeiros')" class="card-processo bg-white rounded-xl p-6 shadow-lg hover:shadow-xl cursor-pointer transform hover:-translate-y-1 transition-all duration-300 border-l-4 border-coelba-verde">
+                        <h3 class="text-xl font-bold text-coelba-cinza mb-3">Notas pendentes</h3>
+                        <p class="text-coelba-cinza mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <span class="text-coelba-verde font-medium">Saiba mais →</span>
+                    </div>
+
+                    <div data-tipo="conformidade" onclick="detalharProcessos('nps')" class="card-processo bg-white rounded-xl p-6 shadow-lg hover:shadow-xl cursor-pointer transform hover:-translate-y-1 transition-all duration-300 border-l-4 border-coelba-verde">
+                        <h3 class="text-xl font-bold text-coelba-cinza mb-3">GRD</h3>
+                        <p class="text-coelba-cinza mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <span class="text-coelba-verde font-medium">Saiba mais →</span>
+                    </div>
+
+                    <div data-tipo="continuidade" onclick="detalharProcessos('produtividade')" class="card-processo bg-white rounded-xl p-6 shadow-lg hover:shadow-xl cursor-pointer transform hover:-translate-y-1 transition-all duration-300 border-l-4 border-coelba-verde">
+                        <h3 class="text-xl font-bold text-coelba-cinza mb-3">EGE</h3>
+                        <p class="text-coelba-cinza mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <span class="text-coelba-verde font-medium">Saiba mais →</span>
+                    </div>
+
+                    <div data-tipo="conformidade" onclick="detalharProcessos('qualidade')" class="card-processo bg-white rounded-xl p-6 shadow-lg hover:shadow-xl cursor-pointer transform hover:-translate-y-1 transition-all duration-300 border-l-4 border-coelba-verde">
+                        <h3 class="text-xl font-bold text-coelba-cinza mb-3">DSES</h3>
+                        <p class="text-coelba-cinza mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <span class="text-coelba-verde font-medium">Saiba mais →</span>
+                    </div>
+
+                    <div data-tipo="continuidade" onclick="detalharProcessos('sustentabilidade')" class="card-processo bg-white rounded-xl p-6 shadow-lg hover:shadow-xl cursor-pointer transform hover:-translate-y-1 transition-all duration-300 border-l-4 border-coelba-verde">
+                        <h3 class="text-xl font-bold text-coelba-cinza mb-3">PROCESSO 5</h3>
+                        <p class="text-coelba-cinza mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <span class="text-coelba-verde font-medium">Saiba mais →</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Página de Detalhes do Processo -->
+        <div id="processo-page" class="pagina hidden min-h-screen p-4 pt-20">
+            <div class="max-w-4xl mx-auto">
+                <div id="conteudo-processo">
+                    <!-- Content will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+
+    <!-- Página de Glossário -->
+    <div id="glossario-page" class="pagina hidden min-h-screen p-4 pt-20">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl font-bold text-coelba-cinza mb-4">Glossário de Termos</h1>
+                    <p class="text-xl text-coelba-cinza">Siglas e definições essenciais para o dia a dia</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <div class="space-y-6">
+                        <div class="border-l-4 border-coelba-laranja pl-4">
+                            <h3 class="text-lg font-bold text-coelba-cinza">ISE</h3>
+                            <p class="text-coelba-cinza">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.a</p>
+                        </div>
+
+                        <div class="border-l-4 border-coelba-laranja pl-4">
+                            <h3 class="text-lg font-bold text-coelba-cinza">JOK</h3>
+                            <p class="text-coelba-cinza">Net Promoter Score - indicador de lealdade do cliente baseado na probabilidade de recomendação</p>
+                        </div>
+
+                        <div class="border-l-4 border-coelba-laranja pl-4">
+                            <h3 class="text-lg font-bold text-coelba-cinza">SLA</h3>
+                            <p class="text-coelba-cinza">Key Performance Indicator - indicador-chave de performance usado para medir o sucesso de objetivos específicos</p>
+                        </div>
+
+                        <div class="border-l-4 border-coelba-laranja pl-4">
+                            <h3 class="text-lg font-bold text-coelba-cinza">ETL</h3>
+                            <p class="text-coelba-cinza">Extract, Transform, Load - processo de extração, transformação e carregamento de dados</p>
+                        </div>
+
+                        <div class="border-l-4 border-coelba-laranja pl-4">
+                            <h3 class="text-lg font-bold text-coelba-cinza">BI</h3>
+                            <p class="text-coelba-cinza">Business Intelligence - conjunto de tecnologias e processos para análise de dados empresariais</p>
+                        </div>
+
+                        <div class="border-l-4 border-coelba-laranja pl-4">
+                            <h3 class="text-lg font-bold text-coelba-cinza">SLA</h3>
+                            <p class="text-coelba-cinza">Repositório centralizado que permite armazenar dados estruturados e não estruturados em escala</p>
+                        </div>
+
+                        <div class="border-l-4 border-coelba-laranja pl-4">
+                            <h3 class="text-lg font-bold text-coelba-cinza">SLA</h3>
+                            <p class="text-coelba-cinza">Painel visual que apresenta informações e métricas importantes de forma consolidada</p>
+                        </div>
+
+                        <div class="border-l-4 border-coelba-laranja pl-4">
+                            <h3 class="text-lg font-bold text-coelba-cinza">SLA</h3>
+                            <p class="text-coelba-cinza">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.a</p>
+                        </div>
+
+                        <div class="border-l-4 border-coelba-laranja pl-4">
+                            <h3 class="text-lg font-bold text-coelba-cinza">SLA</h3>
+                            <p class="text-coelba-cinza">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.a</p>
+                        </div>
+
+                        <div class="border-l-4 border-coelba-laranja pl-4">
+                            <h3 class="text-lg font-bold text-coelba-cinza">ESG</h3>
+                            <p class="text-coelba-cinza">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.a</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
